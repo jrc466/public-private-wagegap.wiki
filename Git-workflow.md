@@ -25,10 +25,15 @@ Folders kept in ECCO are:
 sync.ch
 
 `#!/bin/bash 
+
 ECCOLOC=./public-private-wagegap-SDS/ 
+
 SDSXSRV=sdsx.vrdc.cornell.edu 
+
 SDSXLOC=/rdcprojects/br/jrc466-papers/public-private-wagegap/ 
+
 OPTS="--delete-excluded" 
+
 
 cat << EOF
   This will sync data between
@@ -36,26 +41,47 @@ cat << EOF
      - $SDSXSRV, at $SDSXLOC
 
   this script can only be run by Lars.
+
 EOF
+
 if [[ $(id -un) != lv39 ]] 
+
 then
+
    echo "You are not Lars"
+
    exit 2
+
 fi
 
 if [[ -z $1 ]]
+
 then
+
 cat << EOF
+
    Use 'from' or 'to' to specify sync direction relative to $SDSXSRV
+
 EOF
+
 exit 2
+
 fi
 
 case $1 in 
+
    to|TO)
+
    echo "Only one-way sync"
+
    ;;
+
    from|FROM)
-   rsync -auvz $OPTS --exclude='*log' --exclude='*.RData' --exclude='*.sas7bdat*' --exclude='*.dta' --exclude='*.csv' --delete $SDSXSRV:$SDSXLOC $ECCOLOC
+
+   rsync -auvz $OPTS --exclude='*log' --exclude='*.RData' --exclude='*.sas7bdat*' --exclude='*.dta' --exclude='*.csv' 
+
+--delete $SDSXSRV:$SDSXLOC $ECCOLOC
+
    ;;
+
 esac`
