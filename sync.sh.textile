@@ -11,11 +11,11 @@ cat << EOF
 
   this script can only be run by Lars.
 EOF
-if [[ $(id -un) != lv39 ]] 
-then
-   echo "You are not Lars"
-   exit 2
-fi
+#if [[ $(id -un) != lv39 ]] 
+#then
+#   echo "You are not Lars"
+#   exit 2
+#fi
 
 if [[ -z $1 ]]
 then
