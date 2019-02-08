@@ -9,13 +9,8 @@ cat << EOF
      - this server, at $ECCOLOC
      - $SDSXSRV, at $SDSXLOC
 
-  this script can only be run by Lars.
+  this script can only be run by Lars and Vitor, as of now.
 EOF
-#if [[ $(id -un) != lv39 ]] 
-#then
-#   echo "You are not Lars"
-#   exit 2
-#fi
 
 if [[ -z $1 ]]
 then
